@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+
+# Node / React
+node_modules/
+
+# macOS
+.DS_Store
