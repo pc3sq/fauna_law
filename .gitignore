@@ -1,10 +1,18 @@
-# Python
+# Python / Django
 __pycache__/
 *.py[cod]
 .env
+venv/
+.venv/
+*.sqlite3
+/backend/media/
+/backend/staticfiles/
 
 # Node / React
 node_modules/
+
+#Django
+db.sqlite3
 
 # macOS
 .DS_Store
