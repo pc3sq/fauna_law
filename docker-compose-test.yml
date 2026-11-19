@@ -46,6 +46,7 @@ services:
       - DEBUG=1
       - SECRET_KEY=dev-secret-key-change-in-prod
       - DATABASE_URL=postgres://fauna_user:fauna_password@db:5432/fauna
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173
     depends_on:
       test_db:
         condition: service_healthy
