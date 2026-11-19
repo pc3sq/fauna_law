@@ -3,20 +3,20 @@ version: '3.8'
 services:
   # --- Isolated Mock Testing Database Server ---
   test_db:
-    image: pgvector/pgvector:pg16
-    container_name: legal_postgres_test
+    image: pgvector/pgvector:pg17
     environment:
-      POSTGRES_DB: legal_vault_sandbox
-      POSTGRES_USER: test_developer
-      POSTGRES_PASSWORD: test_secure_password_123
-    # Ports are omitted to prevent local port binding conflicts during background CI pipeline runs
+      POSTGRES_DB: fauna
+      POSTGRES_USER: fauna_user
+      POSTGRES_PASSWORD: fauna_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U test_developer -d legal_vault_sandbox"]
-      interval: 3s
-      timeout: 3s
+      test: ["CMD-SHELL", "pg_isready -U fauna_user -d fauna"]
+      interval: 5s
+      timeout: 5s
       retries: 5
-    networks:
-      - legal_test_network
 
   # --- Test Runner Container Execution Instance ---
   test_worker:
@@ -25,18 +25,34 @@ services:
       dockerfile: worker.dockerfile
     container_name: legal_test_execution_node
     environment:
-      - DATABASE_URL=postgresql://test_developer:test_secure_password_123@test_db:5432/legal_vault_sandbox
+      - DATABASE_URL=postgresql://fauna_user:fauna_password@test_db:5432/fauna
       - AWS_ACCESS_KEY=test_mock_access
       - AWS_SECRET_KEY=test_mock_secret
-    depends_on:
-      test_db:
-        condition: service_healthy
+    # doesn't depend on antyhing because this is a test backend container only
+    # depends_on:
+    #   test_db:
+    #     condition: service_healthy
     # Overrides production startup script to trigger the pytest verification suite instantly
     # command: ["pytest", "-v", "main.py"]
     command: tail -f /dev/null
-    networks:
-      - legal_test_network
+  test_django:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/code
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - SECRET_KEY=dev-secret-key-change-in-prod
+      - DATABASE_URL=postgres://fauna_user:fauna_password@db:5432/fauna
+    depends_on:
+      test_db:
+        condition: service_healthy
+volumes:
+  postgres_data:
 
+# Creates private network so services can communicate with each other without exposing ports to the host machine
 networks:
-  legal_test_network:
+  fauna_test_network:
     driver: bridge
