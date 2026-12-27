@@ -1,6 +1,6 @@
 # Using AI Coding Agents
 
-AI codings agents are used to semi-automate development of Fauna Law. We use a two prong approach, a local setup for smaller coding tasks and a cloud setup for larger multi-file changes.
+AI codings agents are used to semi-automate development of Fauna Law. We use a two prong approach, a local setup for simpler smaller coding tasks and a cloud setup for larger coding tasks especially those affecting bigger features and multi-file changes.
 
 Instructions for local and cloud AI coding agents are set up using AGENTS.md files at the root of this monorepo and every subfolder for the backend, frontend, and ai workflows. These AGENT.md files give context for the overall structure of the monorepo and context for each area's scope and responsibilities.
 
