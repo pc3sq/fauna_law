@@ -11,11 +11,11 @@ from google.genai import types
 
 from app.schemas import ContractAuditReport
 from app.agents.baseline import run_baseline_audit, PLAYBOOK_PROMPT
-from app.agents.decision_router import fast_decision_triage
-from app.agents.workers import WORKER_PROMPTS, _run_single_worker
-from app.agents.orchestrator import ORCHESTRATOR_SYSTEM, RULE_MAP, _build_fast_path_report
+from ai_workflows.triage import fast_decision_triage
+# from app.agents.workers import WORKER_PROMPTS, _run_single_worker
+# from app.agents.orchestrator import ORCHESTRATOR_SYSTEM, RULE_MAP, _build_fast_path_report
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 app = FastAPI(title="5-Sigma Legal Contract Auditor")
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 
